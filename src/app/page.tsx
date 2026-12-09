@@ -100,7 +100,7 @@ export default function Home() {
       <section className="bg-gradient-to-b from-pale/60 to-white">
         <Container className="py-16 md:py-20">
           <div className="text-center">
-            <h2 className="display text-3xl sm:text-4xl">We offer you what the banks won&apos;t</h2>
+            <h2 className="display text-3xl sm:text-4xl">Every lender&apos;s policy. One application.</h2>
             <p className="mx-auto mt-4 max-w-2xl text-ink-soft">
               With our personalised attention, flexible terms and customised loan options – anyone can Start Finance.
             </p>
@@ -127,7 +127,7 @@ export default function Home() {
         <Container className="py-16 md:py-20">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
-              <h2 className="display text-3xl sm:text-4xl">Skip the queue</h2>
+              <h2 className="display text-3xl sm:text-4xl">No queues. No paperwork. No waiting.</h2>
               <p className="mt-4 max-w-xl text-ink-soft">
                 With the use of our technology and 100% online process, we&apos;ll push your application through faster –
                 so you don&apos;t have to wait in line.
@@ -187,7 +187,7 @@ export default function Home() {
         <div className="brand-stripe" />
         <Container className="relative py-16 md:py-20">
           <div className="text-center">
-            <h2 className="display text-3xl sm:text-4xl">Do yourself a solid</h2>
+            <h2 className="display text-3xl sm:text-4xl">Why borrowers choose Start Finance</h2>
             <p className="mx-auto mt-4 max-w-2xl text-white/85">
               Help yourself by choosing the trusted finance provider for young Australians and take away the uncertainty.
             </p>
@@ -290,7 +290,7 @@ export default function Home() {
         </Container>
       </section>
 
-      <CtaBand title="Present you, future phew" />
+      <CtaBand title="Thank yourself later" />
     </>
   );
 }

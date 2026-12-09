@@ -8,12 +8,12 @@ export const loanTypes = [
 ];
 
 export const steps = [
-  { n: 1, img: "/assets/illustrations/step-1-pick-your-match.svg", text: "Pick your perfect loan match" },
+  { n: 1, img: "/assets/illustrations/step-1-pick-your-match.svg", text: "Pick the right loan for you" },
   { n: 2, img: "/assets/illustrations/step-2-chat-specialists.svg", text: "Chat it up with our friendly loan specialists!" },
   { n: 3, img: "/assets/illustrations/step-3-seal-the-deal.svg", text: "Seal the deal – accept your loan proposal" },
   { n: 4, img: "/assets/illustrations/step-4-apply-online.svg", text: "Apply online, without all the paperwork" },
   { n: 5, img: "/assets/illustrations/step-5-approved.svg", text: "Congrats! You have been approved for your loan" },
-  { n: 6, img: "/assets/illustrations/step-6-settlement.svg", text: "Ka ching! Settlement is just around the corner" },
+  { n: 6, img: "/assets/illustrations/step-6-settlement.svg", text: "Settled. Bonus paid." },
 ];
 
 export const features = [

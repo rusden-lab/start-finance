@@ -57,7 +57,7 @@ export default function About() {
       <section className="bg-lilac/60">
         <Container className="grid items-center gap-10 py-16 md:grid-cols-2 md:py-20">
           <div>
-            <h2 className="display text-3xl sm:text-4xl">We offer what the banks won&apos;t</h2>
+            <h2 className="display text-3xl sm:text-4xl">More choice than any one bank</h2>
             <p className="mt-5 text-ink-soft">
               A bank can only offer you its own products. As brokers we compare thousands of loans across more than 40
               lenders – majors, non-banks and specialists – and negotiate on your behalf. Personalised attention,

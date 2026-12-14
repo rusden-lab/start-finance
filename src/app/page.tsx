@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { Container, CtaBand } from "@/components/ui";
 import FaqAccordion from "@/components/FaqAccordion";
+import LendricIntake from "@/components/LendricIntake";
 import { faqs } from "@/content/faqs";
 import { loanTypes, steps, features, testimonials } from "@/content/home";
 import { site } from "@/lib/site";
@@ -12,87 +13,71 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-const Check = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M5 12l5 5L20 7" />
-  </svg>
-);
-
 export default function Home() {
   const homeFaqs = faqs.slice(0, 6);
   return (
     <>
-      {/* HERO */}
+      {/* HERO — the match engine is the hero (Concept 01, Dec 2026) */}
       <section className="relative overflow-hidden grad-hero pt-[72px] text-ink">
         <div className="brand-stripe on-light" />
-        <Image src="/assets/icons/deco-coin-dollar.svg" alt="" width={44} height={44} data-parallax className="absolute left-[2%] top-[16%] hidden opacity-90 xl:block" />
-        <Image src="/assets/icons/deco-coin-tilted.svg" alt="" width={36} height={36} data-parallax className="absolute right-[8%] top-[22%] hidden opacity-90 lg:block" />
-        <Image src="/assets/icons/deco-coin-squiggle.svg" alt="" width={40} height={40} className="absolute left-[12%] bottom-[16%] hidden opacity-80 lg:block" />
-
-        <Container className="relative grid items-center gap-10 py-16 md:grid-cols-[1.15fr_1fr] md:py-24 lg:py-28">
-          <div>
+        <Container className="relative py-14 md:py-20">
+          <div className="mx-auto max-w-3xl text-center">
             <p data-hero-item className="mb-5 inline-flex items-center gap-2 rounded-full bg-pale px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-deep">
-              <span className="h-2 w-2 rounded-full bg-indigo" /> Start smart, Start Finance
+              <span className="h-2 w-2 rounded-full bg-indigo" /> AI-first mortgage brokers · online 24/7
             </p>
-            <h1 data-hero-item className="display text-4xl leading-[1.02] sm:text-5xl lg:text-[64px]">
-              The loan you want.
+            <h1 data-hero-item className="display text-4xl leading-[1.04] sm:text-5xl lg:text-[58px]">
+              The right loan,
               <br />
-              <span className="text-indigo">Without the bank</span>
-              <br />
-              runaround.
+              <span className="text-indigo">found in 60 seconds</span>
             </h1>
-            <p data-hero-item className="mt-6 max-w-xl text-lg text-ink-soft">
-              Melbourne mortgage brokers with thousands of loan products from 40+ lenders. We find the right one,
-              handle the paperwork and keep you in the loop – 100% online, or in person if you prefer.
+            <p data-hero-item className="mx-auto mt-5 max-w-xl text-lg text-ink-soft">
+              Answer a few questions and our AI matches you across 5,000+ products from 40+ lenders — then a real
+              broker takes it from match to settlement.
             </p>
-            <div data-hero-item className="mt-8 flex flex-wrap gap-3">
-              <Link href={site.applyUrl} data-coins className="btn btn-primary text-base">
-                Apply Now
-              </Link>
-              <Link href="/calculators/borrowing-power" className="btn btn-outline text-base">
-                How much can I borrow?
-              </Link>
-            </div>
-            <ul data-hero-item className="mt-9 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-ink-soft">
-              {["Fast online platform", "Boost low credit scores", "Thousands of loan products"].map((t) => (
-                <li key={t} className="flex items-center gap-2">
-                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-green text-deep">
-                    <Check />
-                  </span>
-                  {t}
-                </li>
-              ))}
-            </ul>
           </div>
 
-          {/* Hero visual: real person + floating proof cards (static, decorative) */}
-          <div data-hero-visual className="relative mx-auto w-full max-w-[460px]">
-            <div className="absolute inset-x-8 bottom-0 top-10 rounded-[32px] bg-indigo/10 backdrop-blur-sm" />
-            <div className="absolute -left-2 top-6 z-20 rounded-2xl bg-white px-4 py-3 text-ink shadow-xl sm:-left-6">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">Status</p>
-              <p className="flex items-center gap-2 font-heading text-sm font-bold">
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-green text-white">
-                  <Check />
-                </span>
-                Loan approved
-              </p>
+          <div data-hero-visual className="mx-auto mt-9 w-full max-w-[660px]">
+            <div className="rounded-2xl border border-line bg-white p-6 shadow-[var(--shadow-card)] sm:p-7">
+              <LendricIntake
+                mode="match"
+                fallback={
+                  <div className="text-center">
+                    <Link href="/apply" className="btn btn-primary">
+                      Start your application
+                    </Link>
+                    <p className="mt-2 text-xs text-muted">or call {site.phone}</p>
+                  </div>
+                }
+              />
             </div>
-            <div className="absolute -right-2 top-[38%] z-20 rounded-2xl bg-white px-4 py-3 text-ink shadow-xl sm:-right-6">
-              <p data-count className="font-heading text-2xl font-extrabold leading-none text-purple">5,000+</p>
-              <p className="text-xs font-semibold text-muted">loan products compared</p>
-            </div>
-            <div className="absolute bottom-6 left-0 z-20 rounded-2xl bg-fuchsia px-4 py-3 text-white shadow-xl sm:-left-4">
-              <p className="font-heading text-lg font-extrabold leading-none">{site.promo.amount}</p>
-              <p className="text-xs font-semibold text-white/90">settlement bonus*</p>
-            </div>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/assets/photos/cta-person-with-phone.webp"
-              alt="Customer checking their loan approval on their phone"
-              className="relative z-10 mx-auto max-h-[520px] w-auto drop-shadow-[0_30px_40px_rgba(21,18,58,0.28)]"
-              fetchPriority="high"
-            />
+            <p className="mt-3 text-center text-[12.5px] text-muted">
+              Free match first — no credit check. The application starts only when you choose a lender.
+            </p>
           </div>
+
+          <ol data-hero-item className="mx-auto mt-10 grid max-w-2xl grid-cols-3 gap-3 text-center" aria-label="How it works">
+            {[
+              ["60-second match", "Free · no credit check"],
+              ["Review with your broker", "Real matches, real advice"],
+              ["Apply once", "One form, your chosen lender"],
+            ].map(([t, d], i) => (
+              <li key={t}>
+                <span className="mx-auto mb-2 grid h-8 w-8 place-items-center rounded-full border border-line bg-white font-heading text-xs font-bold text-indigo">
+                  0{i + 1}
+                </span>
+                <span className="block font-heading text-[13px] font-semibold">{t}</span>
+                <span className="hidden text-[11.5px] text-muted sm:block">{d}</span>
+              </li>
+            ))}
+          </ol>
+
+          <ul data-hero-item className="mt-8 flex flex-wrap justify-center gap-2.5 text-[12.5px] font-semibold text-ink-soft">
+            {["$0 broker fee — lenders pay us", "40+ lenders", "1 application", "24/7 AI assistant"].map((c) => (
+              <li key={c} className="rounded-full border border-line bg-white px-3.5 py-1.5">
+                {c}
+              </li>
+            ))}
+          </ul>
         </Container>
       </section>
 

@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PromoBanner, { promoLive } from "@/components/PromoBanner";
+import MiaLauncher from "@/components/MiaLauncher";
 import Motion from "@/components/Motion";
 import { site } from "@/lib/site";
 import { Analytics } from "@vercel/analytics/next";
@@ -51,6 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
+        <MiaLauncher />
         <Motion />
         <Analytics />
       </body>

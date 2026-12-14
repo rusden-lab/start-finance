@@ -13,7 +13,7 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const dark = false; // header is light on every page (Direction A, Nov 2026)
   const onApply = pathname === "/apply";
-  const cta = onApply ? { href: "/apply#callback", label: "Request a call back" } : { href: site.applyUrl, label: "Apply Now" };
+  const cta = onApply ? { href: "/apply#callback", label: "Request a call back" } : { href: "/start", label: "Start my match" };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);

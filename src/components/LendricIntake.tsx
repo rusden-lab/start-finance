@@ -11,7 +11,18 @@ const WIDGET_KEY = process.env.NEXT_PUBLIC_LENDRIC_WIDGET_KEY || "lk_WQ8N8QBd6Rk
  * is flagged for a broker call inside Lendric. The AI site uses the same widget in match mode. The widget key is public by design; rotate it in Lendric if needed.
  * Lendric must list this site's origin under the key's allowed origins.
  */
-export default function LendricIntake({ fallback }: { fallback: React.ReactNode }) {
+export default function LendricIntake({
+  fallback,
+  mode = "intake",
+  talkLabel,
+  talkHref,
+}: {
+  fallback: React.ReactNode;
+  /** "intake" = plain application (broker calls back); "match" = 60-second product match first. */
+  mode?: "intake" | "match";
+  talkLabel?: string;
+  talkHref?: string;
+}) {
   const host = useRef<HTMLDivElement>(null);
   const [state, setState] = useState<"loading" | "slow" | "ready" | "failed">("loading");
 
@@ -24,9 +35,9 @@ export default function LendricIntake({ fallback }: { fallback: React.ReactNode 
     s.dataset.key = WIDGET_KEY;
     s.dataset.target = "#lendric-intake";
     s.dataset.theme = "light";
-    s.dataset.mode = "intake"; // plain application – no product match on this site; a broker calls back
-    s.dataset.talkLabel = "Prefer to talk? Request a call back";
-    s.dataset.talkHref = "#callback";
+    s.dataset.mode = mode;
+    s.dataset.talkLabel = talkLabel ?? (mode === "match" ? "Prefer to talk? Chat to Mia \u{1F3A5}" : "Prefer to talk? Request a call back");
+    if (talkHref) s.dataset.talkHref = talkHref; // no href -> widget fires `lendric-intake:talk` (opens Mia)
     s.dataset.accent = "#5429FF";
     s.onerror = () => setState("failed");
     el.appendChild(s);
@@ -51,7 +62,7 @@ export default function LendricIntake({ fallback }: { fallback: React.ReactNode 
       clearTimeout(slow);
       obs.disconnect();
     };
-  }, []);
+  }, [mode, talkLabel, talkHref]);
 
   return (
     <div ref={host}>

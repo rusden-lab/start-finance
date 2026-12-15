@@ -8,12 +8,42 @@ export const loanTypes = [
 ];
 
 export const steps = [
-  { n: 1, img: "/assets/illustrations/step-1-pick-your-match.svg", text: "Pick the right loan for you" },
-  { n: 2, img: "/assets/illustrations/step-2-chat-specialists.svg", text: "Chat it up with our friendly loan specialists!" },
-  { n: 3, img: "/assets/illustrations/step-3-seal-the-deal.svg", text: "Seal the deal – accept your loan proposal" },
-  { n: 4, img: "/assets/illustrations/step-4-apply-online.svg", text: "Apply online, without all the paperwork" },
-  { n: 5, img: "/assets/illustrations/step-5-approved.svg", text: "Congrats! You have been approved for your loan" },
-  { n: 6, img: "/assets/illustrations/step-6-settlement.svg", text: "Settled. Bonus paid." },
+  {
+    n: 1,
+    img: "/assets/illustrations/step-1-pick-your-match.svg",
+    text: "Tell us what you're after",
+    detail: "Four quick questions, about 60 seconds. No documents, no credit check.",
+  },
+  {
+    n: 2,
+    img: "/assets/illustrations/step-3-seal-the-deal.svg",
+    text: "The AI finds your matches",
+    detail: "Policy-aware matching across 5,000+ products from 40+ lenders, ranked for your situation.",
+  },
+  {
+    n: 3,
+    img: "/assets/illustrations/step-2-chat-specialists.svg",
+    text: "Review them with your broker",
+    detail: "A real person walks you through the shortlist and what each option actually costs.",
+  },
+  {
+    n: 4,
+    img: "/assets/illustrations/step-4-apply-online.svg",
+    text: "Apply once, online",
+    detail: "One application to your chosen lender. Open banking fills in what paperwork used to.",
+  },
+  {
+    n: 5,
+    img: "/assets/illustrations/step-5-approved.svg",
+    text: "Approved — and you'll know the moment it happens",
+    detail: "Track every milestone in real time, no chasing.",
+  },
+  {
+    n: 6,
+    img: "/assets/illustrations/step-6-settlement.svg",
+    text: "Settled. Bonus paid.",
+    detail: "Settlement in days, and the launch bonus lands with it.*",
+  },
 ];
 
 export const features = [

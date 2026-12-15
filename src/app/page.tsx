@@ -127,8 +127,9 @@ export default function Home() {
             {steps.map((s) => (
               <div key={s.n} data-reveal className="rounded-2xl bg-pinktint p-7 text-center">
                 <Image src={s.img} alt="" width={180} height={140} className="mx-auto h-[140px] w-auto" />
-                <h3 className="mt-5 text-lg">Step {s.n}</h3>
-                <p className="mt-2 text-sm text-ink-soft">{s.text}</p>
+                <p className="mt-5 font-heading text-[11px] font-bold uppercase tracking-[0.16em] text-indigo">Step {s.n}</p>
+                <h3 className="mt-1.5 text-lg">{s.text}</h3>
+                <p className="mt-2 text-sm text-ink-soft">{s.detail}</p>
               </div>
             ))}
           </div>

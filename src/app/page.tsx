@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { Container, CtaBand } from "@/components/ui";
 import FaqAccordion from "@/components/FaqAccordion";
 import LendricIntake from "@/components/LendricIntake";
+import TalkToMiaButton from "@/components/TalkToMiaButton";
 import { faqs } from "@/content/faqs";
 import { loanTypes, steps, features, testimonials } from "@/content/home";
 import { site } from "@/lib/site";
@@ -112,14 +113,14 @@ export default function Home() {
         <Container className="py-16 md:py-20">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
-              <h2 className="display text-3xl sm:text-4xl">No queues. No paperwork. No waiting.</h2>
+              <h2 className="display text-3xl sm:text-4xl">From match to settled, in six steps</h2>
               <p className="mt-4 max-w-xl text-ink-soft">
-                With the use of our technology and 100% online process, we&apos;ll push your application through faster –
-                so you don&apos;t have to wait in line.
+                A 60-second AI match starts it. A broker finishes it. One application in between — and you can see
+                exactly where you&apos;re up to the whole way.
               </p>
             </div>
-            <Link href={site.applyUrl} className="btn btn-primary">
-              Let&apos;s Get Started
+            <Link href="/start" className="btn btn-primary">
+              Start my match
             </Link>
           </div>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -131,6 +132,44 @@ export default function Home() {
               </div>
             ))}
           </div>
+        </Container>
+      </section>
+
+      {/* OPEN 24/7 */}
+      <section className="bg-deep text-white">
+        <Container className="grid items-center gap-10 py-16 md:grid-cols-[1.2fr_1fr] md:py-20">
+          <div>
+            <h2 className="display text-3xl sm:text-4xl">
+              Start at 11pm.
+              <br />
+              <span className="text-pale">Settle ahead of schedule.</span>
+            </h2>
+            <p className="mt-4 max-w-xl text-white/80">
+              The match runs any hour. Mia answers questions around the clock. Your application starts whenever
+              you&apos;re ready — and a broker picks it up first thing. Momentum doesn&apos;t keep business hours.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link href="/start" className="btn btn-primary">
+                Start my match
+              </Link>
+              <TalkToMiaButton className="btn border border-white/30 text-white hover:border-white" />
+            </div>
+          </div>
+          <ul className="space-y-4 text-sm">
+            {[
+              ["🎥", "Mia — AI video assistant", "Questions answered any hour, no appointment"],
+              ["⚡", "60-second match, any time", "Free, no credit check, saved where you left off"],
+              ["☎️", "Real brokers, business hours", "Overnight starts get a call back first thing"],
+            ].map(([ic, t, d]) => (
+              <li key={t} className="flex items-start gap-3 rounded-2xl bg-white/5 p-4 ring-1 ring-white/10">
+                <span className="text-xl" aria-hidden="true">{ic}</span>
+                <span>
+                  <span className="block font-heading font-bold">{t}</span>
+                  <span className="text-white/70">{d}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
         </Container>
       </section>
 

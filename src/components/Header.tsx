@@ -11,9 +11,9 @@ export default function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const dark = pathname === "/";
+  const dark = false; // header is light on every page (Direction A, Nov 2026)
   const onApply = pathname === "/apply";
-  const cta = onApply ? { href: "/apply#callback", label: "Request a call back" } : { href: site.applyUrl, label: "Apply Now" };
+  const cta = onApply ? { href: "/apply#callback", label: "Request a call back" } : { href: "/start", label: "Start my match" };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -44,8 +44,9 @@ export default function Header() {
           <Image
             src={dark ? "/assets/logo/start-finance-logo-white.svg" : "/assets/logo/start-finance-logo-black.svg"}
             alt="Start Finance"
-            width={132}
-            height={34}
+            width={176}
+            height={45}
+            className="h-9 w-auto sm:h-11"
             priority
           />
         </Link>
@@ -58,7 +59,7 @@ export default function Header() {
                 key={n.href}
                 href={n.href}
                 className={`text-[15px] font-medium transition-colors ${
-                  active ? "text-fuchsia" : dark ? "text-white/90 hover:text-white" : "text-ink-soft hover:text-purple"
+                  active ? "text-purple" : dark ? "text-white/90 hover:text-white" : "text-ink-soft hover:text-purple"
                 }`}
               >
                 {n.label}

@@ -3,6 +3,8 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { Container, CtaBand } from "@/components/ui";
 import FaqAccordion from "@/components/FaqAccordion";
+import LendricIntake from "@/components/LendricIntake";
+import TalkToMiaButton from "@/components/TalkToMiaButton";
 import { faqs } from "@/content/faqs";
 import { loanTypes, steps, features, testimonials } from "@/content/home";
 import { site } from "@/lib/site";
@@ -12,87 +14,71 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-const Check = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M5 12l5 5L20 7" />
-  </svg>
-);
-
 export default function Home() {
   const homeFaqs = faqs.slice(0, 6);
   return (
     <>
-      {/* HERO */}
-      <section className="relative overflow-hidden grad-hero pt-[72px] text-white">
-        <div className="brand-stripe" />
-        <Image src="/assets/icons/deco-coin-dollar.svg" alt="" width={44} height={44} className="absolute left-[6%] top-[28%] hidden opacity-90 lg:block" />
-        <Image src="/assets/icons/deco-coin-tilted.svg" alt="" width={36} height={36} className="absolute right-[8%] top-[22%] hidden opacity-90 lg:block" />
-        <Image src="/assets/icons/deco-coin-squiggle.svg" alt="" width={40} height={40} className="absolute left-[12%] bottom-[16%] hidden opacity-80 lg:block" />
-
-        <Container className="relative grid items-center gap-10 py-16 md:grid-cols-[1.15fr_1fr] md:py-24 lg:py-28">
-          <div>
-            <p className="mb-5 inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em]">
-              <span className="h-2 w-2 rounded-full bg-fuchsia" /> Start smart, Start Finance
+      {/* HERO — the match engine is the hero (Concept 01, Dec 2026) */}
+      <section className="relative overflow-hidden grad-hero pt-[72px] text-ink">
+        <div className="brand-stripe on-light" />
+        <Container className="relative py-14 md:py-20">
+          <div className="mx-auto max-w-3xl text-center">
+            <p data-hero-item className="mb-5 inline-flex items-center gap-2 rounded-full bg-pale px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-deep">
+              <span className="h-2 w-2 rounded-full bg-indigo" /> AI-first mortgage brokers · online 24/7
             </p>
-            <h1 className="display text-4xl leading-[1.02] sm:text-5xl lg:text-[64px]">
-              The loan you want.
+            <h1 data-hero-item className="display text-4xl leading-[1.04] sm:text-5xl lg:text-[58px]">
+              The right loan,
               <br />
-              <span className="text-pinktint">Without the bank</span>
-              <br />
-              runaround.
+              <span className="text-indigo">found in 60 seconds</span>
             </h1>
-            <p className="mt-6 max-w-xl text-lg text-white/85">
-              Melbourne mortgage brokers with thousands of loan products from 40+ lenders. We find the right one,
-              handle the paperwork and keep you in the loop – 100% online, or in person if you prefer.
+            <p data-hero-item className="mx-auto mt-5 max-w-xl text-lg text-ink-soft">
+              Answer a few questions and our AI matches you across 5,000+ products from 40+ lenders — then a real
+              broker takes it from match to settlement.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href={site.applyUrl} className="btn btn-primary text-base">
-                Apply Now
-              </Link>
-              <Link href="/calculators/borrowing-power" className="btn btn-white text-base">
-                How much can I borrow?
-              </Link>
-            </div>
-            <ul className="mt-9 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-white/90">
-              {["Fast online platform", "Boost low credit scores", "Thousands of loan products"].map((t) => (
-                <li key={t} className="flex items-center gap-2">
-                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-green text-deep">
-                    <Check />
-                  </span>
-                  {t}
-                </li>
-              ))}
-            </ul>
           </div>
 
-          {/* Hero visual: real person + floating proof cards (static, decorative) */}
-          <div className="relative mx-auto w-full max-w-[460px]">
-            <div className="absolute inset-x-8 bottom-0 top-10 rounded-[32px] bg-white/10 backdrop-blur-sm" />
-            <div className="absolute -left-2 top-6 z-20 rounded-2xl bg-white px-4 py-3 text-ink shadow-xl sm:-left-6">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">Status</p>
-              <p className="flex items-center gap-2 font-heading text-sm font-bold">
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-green text-white">
-                  <Check />
-                </span>
-                Loan approved
-              </p>
+          <div data-hero-visual className="mx-auto mt-9 w-full max-w-[660px]">
+            <div className="rounded-2xl border border-line bg-white p-6 shadow-[var(--shadow-card)] sm:p-7">
+              <LendricIntake
+                mode="match"
+                fallback={
+                  <div className="text-center">
+                    <Link href="/apply" className="btn btn-primary">
+                      Start your application
+                    </Link>
+                    <p className="mt-2 text-xs text-muted">or call {site.phone}</p>
+                  </div>
+                }
+              />
             </div>
-            <div className="absolute -right-2 top-[38%] z-20 rounded-2xl bg-white px-4 py-3 text-ink shadow-xl sm:-right-6">
-              <p className="font-heading text-2xl font-extrabold leading-none text-purple">5,000+</p>
-              <p className="text-xs font-semibold text-muted">loan products compared</p>
-            </div>
-            <div className="absolute bottom-6 left-0 z-20 rounded-2xl bg-fuchsia px-4 py-3 text-white shadow-xl sm:-left-4">
-              <p className="font-heading text-lg font-extrabold leading-none">{site.promo.amount}</p>
-              <p className="text-xs font-semibold text-white/90">settlement bonus*</p>
-            </div>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/assets/photos/cta-person-with-phone.webp"
-              alt="Customer checking their loan approval on their phone"
-              className="relative z-10 mx-auto max-h-[520px] w-auto drop-shadow-[0_30px_40px_rgba(30,0,70,0.45)]"
-              fetchPriority="high"
-            />
+            <p className="mt-3 text-center text-[12.5px] text-muted">
+              Free match first — no credit check. The application starts only when you choose a lender.
+            </p>
           </div>
+
+          <ol data-hero-item className="mx-auto mt-10 grid max-w-2xl grid-cols-3 gap-3 text-center" aria-label="How it works">
+            {[
+              ["60-second match", "Free · no credit check"],
+              ["Review with your broker", "Real matches, real advice"],
+              ["Apply once", "One form, your chosen lender"],
+            ].map(([t, d], i) => (
+              <li key={t}>
+                <span className="mx-auto mb-2 grid h-8 w-8 place-items-center rounded-full border border-line bg-white font-heading text-xs font-bold text-indigo">
+                  0{i + 1}
+                </span>
+                <span className="block font-heading text-[13px] font-semibold">{t}</span>
+                <span className="hidden text-[11.5px] text-muted sm:block">{d}</span>
+              </li>
+            ))}
+          </ol>
+
+          <ul data-hero-item className="mt-8 flex flex-wrap justify-center gap-2.5 text-[12.5px] font-semibold text-ink-soft">
+            {["$0 broker fee — lenders pay us", "40+ lenders", "1 application", "24/7 AI assistant"].map((c) => (
+              <li key={c} className="rounded-full border border-line bg-white px-3.5 py-1.5">
+                {c}
+              </li>
+            ))}
+          </ul>
         </Container>
       </section>
 
@@ -100,14 +86,14 @@ export default function Home() {
       <section className="bg-gradient-to-b from-pale/60 to-white">
         <Container className="py-16 md:py-20">
           <div className="text-center">
-            <h2 className="display text-3xl sm:text-4xl">We offer you what the banks won&apos;t</h2>
+            <h2 className="display text-3xl sm:text-4xl">Every lender&apos;s policy. One application.</h2>
             <p className="mx-auto mt-4 max-w-2xl text-ink-soft">
               With our personalised attention, flexible terms and customised loan options – anyone can Start Finance.
             </p>
           </div>
           <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
             {loanTypes.map((l) => (
-              <div key={l.name} className="card flex flex-col p-5">
+              <div key={l.name} data-reveal className="card flex flex-col p-5">
                 <span className="flex h-11 w-11 items-center justify-center rounded-full bg-pale">
                   <Image src={l.icon} alt="" width={22} height={22} />
                 </span>
@@ -127,25 +113,63 @@ export default function Home() {
         <Container className="py-16 md:py-20">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
-              <h2 className="display text-3xl sm:text-4xl">Skip the queue</h2>
+              <h2 className="display text-3xl sm:text-4xl">From match to settled, in six steps</h2>
               <p className="mt-4 max-w-xl text-ink-soft">
-                With the use of our technology and 100% online process, we&apos;ll push your application through faster –
-                so you don&apos;t have to wait in line.
+                A 60-second AI match starts it. A broker finishes it. One application in between — and you can see
+                exactly where you&apos;re up to the whole way.
               </p>
             </div>
-            <Link href={site.applyUrl} className="btn btn-primary">
-              Let&apos;s Get Started
+            <Link href="/start" className="btn btn-primary">
+              Start my match
             </Link>
           </div>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {steps.map((s) => (
-              <div key={s.n} className="rounded-2xl bg-pinktint p-7 text-center">
+              <div key={s.n} data-reveal className="rounded-2xl bg-pinktint p-7 text-center">
                 <Image src={s.img} alt="" width={180} height={140} className="mx-auto h-[140px] w-auto" />
                 <h3 className="mt-5 text-lg">Step {s.n}</h3>
                 <p className="mt-2 text-sm text-ink-soft">{s.text}</p>
               </div>
             ))}
           </div>
+        </Container>
+      </section>
+
+      {/* OPEN 24/7 */}
+      <section className="bg-deep text-white">
+        <Container className="grid items-center gap-10 py-16 md:grid-cols-[1.2fr_1fr] md:py-20">
+          <div>
+            <h2 className="display text-3xl sm:text-4xl">
+              Start at 11pm.
+              <br />
+              <span className="text-pale">Settle ahead of schedule.</span>
+            </h2>
+            <p className="mt-4 max-w-xl text-white/80">
+              The match runs any hour. Mia answers questions around the clock. Your application starts whenever
+              you&apos;re ready — and a broker picks it up first thing. Momentum doesn&apos;t keep business hours.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link href="/start" className="btn btn-primary">
+                Start my match
+              </Link>
+              <TalkToMiaButton className="btn border border-white/30 text-white hover:border-white" />
+            </div>
+          </div>
+          <ul className="space-y-4 text-sm">
+            {[
+              ["🎥", "Mia — AI video assistant", "Questions answered any hour, no appointment"],
+              ["⚡", "60-second match, any time", "Free, no credit check, saved where you left off"],
+              ["☎️", "Real brokers, business hours", "Overnight starts get a call back first thing"],
+            ].map(([ic, t, d]) => (
+              <li key={t} className="flex items-start gap-3 rounded-2xl bg-white/5 p-4 ring-1 ring-white/10">
+                <span className="text-xl" aria-hidden="true">{ic}</span>
+                <span>
+                  <span className="block font-heading font-bold">{t}</span>
+                  <span className="text-white/70">{d}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
         </Container>
       </section>
 
@@ -187,14 +211,14 @@ export default function Home() {
         <div className="brand-stripe" />
         <Container className="relative py-16 md:py-20">
           <div className="text-center">
-            <h2 className="display text-3xl sm:text-4xl">Do yourself a solid</h2>
+            <h2 className="display text-3xl sm:text-4xl">Why borrowers choose Start Finance</h2>
             <p className="mx-auto mt-4 max-w-2xl text-white/85">
               Help yourself by choosing the trusted finance provider for young Australians and take away the uncertainty.
             </p>
           </div>
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {features.map((f) => (
-              <div key={f.title}>
+              <div key={f.title} data-reveal>
                 <div className="overflow-hidden rounded-2xl">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={f.img} alt="" className="aspect-[4/3] w-full object-cover grayscale transition duration-300 hover:grayscale-0" loading="lazy" />
@@ -290,7 +314,7 @@ export default function Home() {
         </Container>
       </section>
 
-      <CtaBand title="Present you, future phew" />
+      <CtaBand title="Thank yourself later" />
     </>
   );
 }
